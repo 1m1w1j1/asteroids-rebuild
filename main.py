@@ -13,6 +13,7 @@ def main():
     while True:
         log_state()
         screen.fill("black")
+        player.update(dt)
         player.draw(screen)
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
