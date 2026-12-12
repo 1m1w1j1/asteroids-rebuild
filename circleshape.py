@@ -1,9 +1,10 @@
-import pygame
+from typing import ClassVar
 
+import pygame
 
 # Base class for game objects
 class CircleShape(pygame.sprite.Sprite):
-    containers: tuple[pygame.sprite.Group, ...]
+    containers: ClassVar[tuple[pygame.sprite.Group, ...]]
 
     def __init__(self, x: float, y: float, radius: float) -> None:
         # we will be using this later
@@ -13,8 +14,8 @@ class CircleShape(pygame.sprite.Sprite):
             super().__init__()
 
         self.position: pygame.Vector2 = pygame.Vector2(x, y)
-        self.velocity = pygame.Vector2(0, 0)
-        self.radius = radius
+        self.velocity: pygame.Vector2 = pygame.Vector2(0, 0)
+        self.radius: float = radius
 
     def draw(self, screen: pygame.Surface) -> None:
         # must override
@@ -23,7 +24,7 @@ class CircleShape(pygame.sprite.Sprite):
     def update(self, dt: float) -> None:
         # must override
         pass
-    def collides_with(self, other) -> bool:
+    def collides_with(self, other: "CircleShape") -> bool:
         distance = self.position.distance_to(other.position)
         combined_radius = self.radius + other.radius
         return distance <= combined_radius

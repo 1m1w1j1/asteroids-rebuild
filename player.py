@@ -6,10 +6,10 @@ import pygame
 from shot import Shot
 
 class Player(CircleShape):
-    def __init__(self, x: int, y: int) -> None:
+    def __init__(self, x: float, y: float) -> None:
         super().__init__(x, y, PLAYER_RADIUS)
-        self.rotation = 0.0
-        self.shoot_timer = 0
+        self.rotation: float = 0.0
+        self.shoot_timer: float = 0
 
 
     def triangle(self) -> list[pygame.Vector2]:
@@ -19,10 +19,10 @@ class Player(CircleShape):
         b = self.position - forward * self.radius - right
         c = self.position - forward * self.radius + right
         return [a, b, c]
-    def draw(self,screen):
+    def draw(self, screen: pygame.Surface) -> None:
         pygame.draw.polygon(screen,"white",self.triangle(),LINE_WIDTH)
 
-    def rotate(self,dt: float):
+    def rotate(self, dt: float) -> None:
         self.rotation += PLAYER_TURN_SPEED * dt
 
     def update(self, dt: float) -> None:
@@ -51,7 +51,7 @@ class Player(CircleShape):
         rotated_with_speed_vector = rotated_vector * PLAYER_SPEED * dt
         self.position += rotated_with_speed_vector
 
-    def shoot(self):
+    def shoot(self) -> None:
         if self.shoot_timer > 0:
             return
         else:

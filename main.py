@@ -1,4 +1,8 @@
+from collections.abc import Iterable
+from typing import cast
+
 import pygame
+from circleshape import CircleShape
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
 from constants import SCREEN_WIDTH,SCREEN_HEIGHT
@@ -9,12 +13,13 @@ import sys
 
 from shot import Shot
 
-def main():
+def main() -> None:
     pygame.init()
-    updatable = pygame.sprite.Group()
-    drawable = pygame.sprite.Group()
-    asteroids = pygame.sprite.Group()
-    shots = pygame.sprite.Group()
+    # Pygame 2.6.1 group stubs require image/rect, which these custom sprites lack.
+    updatable: pygame.sprite.Group = pygame.sprite.Group()
+    drawable: pygame.sprite.Group = pygame.sprite.Group()
+    asteroids: pygame.sprite.Group = pygame.sprite.Group()
+    shots: pygame.sprite.Group = pygame.sprite.Group()
 
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock = pygame.time.Clock()
@@ -32,15 +37,16 @@ def main():
         screen.fill("black")
 
         updatable.update(dt)
-        for sprite in drawable:
+        # Each container is populated only by the corresponding sprite class.
+        for sprite in cast(Iterable[CircleShape], drawable):
             sprite.draw(screen)
-        for asteroid in asteroids:
+        for asteroid in cast(Iterable[Asteroid], asteroids):
             if asteroid.collides_with(player):
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
-        for asteroid in asteroids:
-            for shot in shots:
+        for asteroid in cast(Iterable[Asteroid], asteroids):
+            for shot in cast(Iterable[Shot], shots):
                 if shot.collides_with(asteroid):
                     log_event("asteroid_shot")
                     shot.kill()

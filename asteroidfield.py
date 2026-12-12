@@ -1,4 +1,6 @@
 import random
+from typing import ClassVar, cast
+
 from collections.abc import Callable
 
 import pygame
@@ -9,9 +11,9 @@ Edge = tuple[pygame.Vector2, Callable[[float], pygame.Vector2]]
 
 
 class AsteroidField(pygame.sprite.Sprite):
-    containers: pygame.sprite.Group
+    containers: ClassVar[tuple[pygame.sprite.Group, ...]]
 
-    edges: tuple[Edge, ...] = (
+    edges: ClassVar[tuple[Edge, ...]] = (
         (
             pygame.Vector2(1, 0),
             lambda y: pygame.Vector2(-ASTEROID_MAX_RADIUS, y * SCREEN_HEIGHT),
@@ -35,8 +37,13 @@ class AsteroidField(pygame.sprite.Sprite):
     )
 
     def __init__(self) -> None:
-        pygame.sprite.Sprite.__init__(self, self.containers)
-        self.spawn_timer = 0.0
+        # Pygame accepts nested group sequences; its constructor stub omits them.
+        initialize = cast(
+            Callable[[pygame.sprite.Sprite, tuple[pygame.sprite.Group, ...]], None],
+            pygame.sprite.Sprite.__init__,
+        )
+        initialize(self, self.containers)
+        self.spawn_timer: float = 0.0
 
     def spawn(
         self, radius: float, position: pygame.Vector2, velocity: pygame.Vector2
