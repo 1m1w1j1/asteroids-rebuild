@@ -5,4 +5,4 @@ __pycahce__/
 *.py[cod]
 #macOS metadata
 .DS_Store
-
+game_state.jsonl
