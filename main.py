@@ -44,7 +44,7 @@ def main():
                 if shot.collides_with(asteroid):
                     log_event("asteroid_shot")
                     shot.kill()
-                    asteroid.kill()
+                    asteroid.split()
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
