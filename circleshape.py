@@ -1,15 +1,17 @@
-from typing import ClassVar
+from typing import ClassVar, cast
 
 import pygame
+from spritegroup import SpriteGroup, SpriteInitializer
 
 # Base class for game objects
 class CircleShape(pygame.sprite.Sprite):
-    containers: ClassVar[tuple[pygame.sprite.Group, ...]]
+    containers: ClassVar[tuple[SpriteGroup[pygame.sprite.Sprite], ...]]
 
     def __init__(self, x: float, y: float, radius: float) -> None:
         # we will be using this later
         if hasattr(self, "containers"):
-            super().__init__(*self.containers)
+            initialize = cast(SpriteInitializer, pygame.sprite.Sprite.__init__)
+            initialize(self, *self.containers)
         else:
             super().__init__()
 

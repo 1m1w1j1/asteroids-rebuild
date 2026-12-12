@@ -5,13 +5,14 @@ from collections.abc import Callable
 
 import pygame
 from asteroid import Asteroid
+from spritegroup import SpriteGroup
 from constants import *
 
 Edge = tuple[pygame.Vector2, Callable[[float], pygame.Vector2]]
 
 
 class AsteroidField(pygame.sprite.Sprite):
-    containers: ClassVar[tuple[pygame.sprite.Group, ...]]
+    containers: ClassVar[tuple[SpriteGroup[pygame.sprite.Sprite], ...]]
 
     edges: ClassVar[tuple[Edge, ...]] = (
         (
@@ -39,7 +40,7 @@ class AsteroidField(pygame.sprite.Sprite):
     def __init__(self) -> None:
         # Pygame accepts nested group sequences; its constructor stub omits them.
         initialize = cast(
-            Callable[[pygame.sprite.Sprite, tuple[pygame.sprite.Group, ...]], None],
+            Callable[[pygame.sprite.Sprite, tuple[SpriteGroup[pygame.sprite.Sprite], ...]], None],
             pygame.sprite.Sprite.__init__,
         )
         initialize(self, self.containers)
